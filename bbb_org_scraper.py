@@ -125,5 +125,6 @@ class BBB_org_scraper:
     def cookie_maker(Cookie_records):
         return "; ".join(["=".join([i['name'], i['value']]) for i in Cookie_records])
 
+
 if __name__ == '__main__':
     BBB_org_scraper()
