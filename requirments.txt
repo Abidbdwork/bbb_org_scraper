@@ -1,0 +1,6 @@
+seleniumbase
+requests
+parsel
+pandas
+openpyxl
+Unidecode
