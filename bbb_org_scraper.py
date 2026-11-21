@@ -19,10 +19,20 @@ class BBB_org_scraper:
         root = os.path.dirname(__file__)
         self.output = os.path.join(root, 'output')
         os.makedirs(self.output, exist_ok=True)
-        # self.urls = ["https://www.bbb.org/search?find_country=USA&find_latlng=40.76%2C-73.99&find_loc=10001&find_text=cleaning&page=4"]
-        # temp use
-        input_url = input("Please enter the BBB URL you would like to scrape: ")
-        self.urls = [input_url]
+        env = dict(os.environ)
+        if env.get('JENKINS_URL'):
+            urls = env.get("Input_urls")
+            if urls:
+                urls = [i.strip() for i in urls.splitlines() if i.strip()]
+                logging.info(f"Total Input urls found: {len(urls)}")
+            else:
+                raise Exception("No Input urls found")
+        else:
+            # temp use
+            # urls = ["https://www.bbb.org/search?find_country=USA&find_latlng=40.76%2C-73.99&find_loc=10001&find_text=cleaning&page=4"]
+            urls = [input("Please enter the BBB URL you would like to scrape: ")]
+
+        self.urls = urls
         self.cookies_records = None
         self.user_agent = None
         self.main_records = []
